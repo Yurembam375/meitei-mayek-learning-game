@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 import '../data/meitei_letters.dart';
 
 class TraceLettersScreen extends StatefulWidget {
@@ -12,20 +11,10 @@ class TraceLettersScreen extends StatefulWidget {
 class _TraceLettersScreenState extends State<TraceLettersScreen> {
   List<Offset?> points = [];
   String currentLetter = meiteiMayekLetters[0];
-  final FlutterTts flutterTts = FlutterTts();
 
   @override
   void initState() {
     super.initState();
-    _speakLetter(currentLetter);
-  }
-
-  Future<void> _speakLetter(String letter) async {
-    await flutterTts.stop();
-    await flutterTts.setLanguage("en-IN");
-    await flutterTts.setPitch(1.1);
-    await flutterTts.setSpeechRate(0.4);
-    await flutterTts.speak(letter);
   }
 
   void _nextLetter() {
@@ -35,18 +24,17 @@ class _TraceLettersScreenState extends State<TraceLettersScreen> {
       currentLetter = meiteiMayekLetters[nextIndex];
       points.clear();
     });
-    _speakLetter(currentLetter);
   }
 
   void _previousLetter() {
     final currentIndex = meiteiMayekLetters.indexOf(currentLetter);
-    final prevIndex = (currentIndex - 1 + meiteiMayekLetters.length) %
+    final prevIndex =
+        (currentIndex - 1 + meiteiMayekLetters.length) %
         meiteiMayekLetters.length;
     setState(() {
       currentLetter = meiteiMayekLetters[prevIndex];
       points.clear();
     });
-    _speakLetter(currentLetter);
   }
 
   @override
@@ -69,9 +57,12 @@ class _TraceLettersScreenState extends State<TraceLettersScreen> {
       body: Column(
         children: [
           SizedBox(height: screenHeight * 0.02),
-          Text("Trace this letter:",
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontSize: headlineFont)),
+          Text(
+            "Trace this letter:",
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontSize: headlineFont,
+            ),
+          ),
           SizedBox(height: screenHeight * 0.01),
           Expanded(
             child: Center(
@@ -83,6 +74,7 @@ class _TraceLettersScreenState extends State<TraceLettersScreen> {
                       currentLetter,
                       style: TextStyle(
                         fontSize: letterFontSize,
+                        // ignore: deprecated_member_use
                         color: theme.colorScheme.primary.withOpacity(0.2),
                         fontWeight: FontWeight.bold,
                       ),
@@ -95,7 +87,8 @@ class _TraceLettersScreenState extends State<TraceLettersScreen> {
                           context.findRenderObject() as RenderBox;
                       setState(() {
                         points.add(
-                            renderBox.globalToLocal(details.globalPosition));
+                          renderBox.globalToLocal(details.globalPosition),
+                        );
                       });
                     },
                     onPanEnd: (details) => points.add(null),
@@ -118,8 +111,9 @@ class _TraceLettersScreenState extends State<TraceLettersScreen> {
                   backgroundColor: theme.colorScheme.primaryContainer,
                   foregroundColor: theme.colorScheme.onPrimaryContainer,
                   padding: EdgeInsets.symmetric(
-                      horizontal: screenWidth * 0.08,
-                      vertical: screenHeight * 0.015),
+                    horizontal: screenWidth * 0.08,
+                    vertical: screenHeight * 0.015,
+                  ),
                 ),
                 child: const Text("Previous"),
               ),
@@ -129,8 +123,9 @@ class _TraceLettersScreenState extends State<TraceLettersScreen> {
                   backgroundColor: theme.colorScheme.primaryContainer,
                   foregroundColor: theme.colorScheme.onPrimaryContainer,
                   padding: EdgeInsets.symmetric(
-                      horizontal: screenWidth * 0.08,
-                      vertical: screenHeight * 0.015),
+                    horizontal: screenWidth * 0.08,
+                    vertical: screenHeight * 0.015,
+                  ),
                 ),
                 child: const Text("Next"),
               ),

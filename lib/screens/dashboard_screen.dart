@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meitei_game/core/provider/settings_provider.dart'
     show settingsProvider;
 import 'package:meitei_game/screens/level_screen.dart';
+import 'package:meitei_game/widget/drawer.dart';
 import 'trace_letters.dart';
 import 'letter_word_matching.dart';
 import 'memory_card_game.dart';
@@ -23,10 +24,8 @@ class DashboardScreen extends ConsumerWidget {
       },
       {'title': 'Memory Card Game', 'screen': const MemoryCardGameScreen()},
     ];
-
     // MediaQuery for responsive design
     final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
 
     final crossAxisCount = screenWidth > 600 ? 3 : 2; // more columns on tablets
     final cardFontSize = screenWidth * 0.05; // scales with width
@@ -43,14 +42,17 @@ class DashboardScreen extends ConsumerWidget {
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
         actions: [
           IconButton(
-            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode,
-                size: screenWidth * 0.07),
+            icon: Icon(
+              isDarkMode ? Icons.light_mode : Icons.dark_mode,
+              size: screenWidth * 0.07,
+            ),
             onPressed: () {
               ref.read(settingsProvider.notifier).toggleDarkMode();
             },
           ),
         ],
       ),
+      drawer: const AppDrawer(),
       body: GridView.builder(
         padding: EdgeInsets.all(gridSpacing),
         itemCount: games.length,
@@ -84,8 +86,7 @@ class DashboardScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: cardFontSize,
                       fontWeight: FontWeight.bold,
-                      color:
-                          Theme.of(context).colorScheme.onPrimaryContainer,
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
                     ),
                   ),
                 ),

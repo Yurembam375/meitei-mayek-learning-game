@@ -8,7 +8,6 @@ class LevelScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
 
     final cardMargin = screenWidth * 0.03; // margin around cards
     final titleFontSize = screenWidth * 0.055; // responsive title
@@ -37,7 +36,7 @@ class LevelScreen extends StatelessWidget {
               ),
               subtitle: Text(
                 level.timedMode
-                    ? "Timed Mode"
+                    ? "Hard Mode"
                     : "${level.optionsCount} letters",
                 style: TextStyle(fontSize: subtitleFontSize),
               ),
